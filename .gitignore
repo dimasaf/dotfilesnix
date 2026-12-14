@@ -1,0 +1,18 @@
+# Nix build artifacts
+result
+result-*
+.direnv/
+
+# OS & editor junk
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local secrets & overrides (never commit)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+!/.agents/rules/safety-and-secrets.md

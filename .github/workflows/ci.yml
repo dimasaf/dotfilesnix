@@ -1,0 +1,53 @@
+name: Nix Flake CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Flake Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Skip if flake.nix is not scaffolded yet
+        id: flake_exists
+        shell: bash
+        run: |
+          if [ -f flake.nix ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "flake.nix not found yet — skipping Nix checks."
+          fi
+
+      - name: Install Nix
+        if: steps.flake_exists.outputs.exists == 'true'
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Setup Magic Nix Cache
+        if: steps.flake_exists.outputs.exists == 'true'
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Run nix flake check (includes treefmt / statix / deadnix)
+        if: steps.flake_exists.outputs.exists == 'true'
+        run: nix flake check --print-build-logs
+
+      - name: Verify flake outputs evaluate cleanly
+        if: steps.flake_exists.outputs.exists == 'true'
+        run: nix flake show --all-systems
