@@ -7,7 +7,11 @@ in
     modules = [
       inputs.home-manager.darwinModules.home-manager
       config.flake.modules.darwin.base
+      config.flake.modules.darwin.defaults
       config.flake.modules.darwin.homebrew
+      config.flake.modules.darwin.aerospace
+      config.flake.modules.darwin.sketchybar
+      config.flake.modules.darwin.ghostty
       {
         nixpkgs.hostPlatform = "aarch64-darwin";
 
@@ -20,8 +24,16 @@ in
           useGlobalPkgs = true;
           useUserPackages = true;
           backupFileExtension = "backup";
-          users.${username}.imports = [
-            config.flake.modules.homeManager.base
+          users.${username}.imports = with config.flake.modules.homeManager; [
+            base
+            dev
+            git
+            zsh
+            starship
+            ghostty
+            tmux
+            yazi
+            nixvim
           ];
         };
       }

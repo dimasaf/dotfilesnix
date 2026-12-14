@@ -6,9 +6,18 @@
     treefmt = {
       projectRootFile = "flake.nix";
       programs = {
-        nixfmt.enable = true;
-        statix.enable = true;
-        deadnix.enable = true;
+        deadnix = {
+          enable = true;
+          priority = 1;
+        };
+        statix = {
+          enable = true;
+          priority = 2;
+        };
+        nixfmt = {
+          enable = true;
+          priority = 3;
+        };
       };
     };
   };

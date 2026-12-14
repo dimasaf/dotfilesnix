@@ -8,14 +8,25 @@ in
       system = "x86_64-linux";
       config.allowUnfree = true;
     };
-    modules = [
-      config.flake.modules.homeManager.base
-      {
-        home = {
-          inherit username;
-          homeDirectory = "/home/${username}";
-        };
-      }
-    ];
+    modules =
+      (with config.flake.modules.homeManager; [
+        base
+        dev
+        git
+        zsh
+        starship
+        ghostty
+        tmux
+        yazi
+        nixvim
+      ])
+      ++ [
+        {
+          home = {
+            inherit username;
+            homeDirectory = "/home/${username}";
+          };
+        }
+      ];
   };
 }

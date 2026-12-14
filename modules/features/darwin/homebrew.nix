@@ -17,7 +17,7 @@
         upgrade = false;
         cleanup = "none";
       };
-      casks = [ ];
+      casks = [ "antigravity-cli" ];
       masApps = { };
     };
   };
