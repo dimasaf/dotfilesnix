@@ -11,6 +11,8 @@ in
     modules =
       (with config.flake.modules.homeManager; [
         base
+        btop
+        fastfetch
         dev
         git
         zsh
