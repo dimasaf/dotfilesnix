@@ -9,28 +9,15 @@ in
       system = "x86_64-linux";
       config.allowUnfree = true;
     };
-    modules =
-      (with config.flake.modules.homeManager; [
-        base
-        btop
-        fastfetch
-        dev
-        git
-        zsh
-        starship
-        ghostty
-        tmux
-        yazi
-        nixvim
-      ])
-      ++ [
-        {
-          _module.args = { inherit dotfilesTarget; };
-          home = {
-            inherit username;
-            homeDirectory = "/home/${username}";
-          };
-        }
-      ];
+    modules = [
+      config.flake.modules.homeManager.workstation
+      {
+        _module.args = { inherit dotfilesTarget; };
+        home = {
+          inherit username;
+          homeDirectory = "/home/${username}";
+        };
+      }
+    ];
   };
 }

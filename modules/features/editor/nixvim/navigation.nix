@@ -2,8 +2,6 @@ _: {
   flake.modules.homeManager.nixvim = {
     programs.nixvim = {
       plugins = {
-        tmux-navigator.enable = true;
-
         flash.enable = true;
 
         grug-far = {

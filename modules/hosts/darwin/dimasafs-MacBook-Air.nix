@@ -26,20 +26,10 @@ in
           useGlobalPkgs = true;
           useUserPackages = true;
           backupFileExtension = "backup";
-          users.${username}.imports = with config.flake.modules.homeManager; [
-            base
-            btop
-            fastfetch
-            dev
-            git
-            zsh
-            starship
-            ghostty
-            tmux
-            yazi
-            nixvim
-            { _module.args = { inherit dotfilesTarget; }; }
-          ];
+          users.${username} = {
+            _module.args = { inherit dotfilesTarget; };
+            imports = [ config.flake.modules.homeManager.workstation ];
+          };
         };
       }
     ];
