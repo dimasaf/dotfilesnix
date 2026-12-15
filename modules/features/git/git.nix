@@ -42,15 +42,18 @@ in
 
       lazygit = {
         enable = true;
-        settings.gui.theme = {
-          activeBorderColor = [
-            c.green
-            "bold"
-          ];
-          inactiveBorderColor = [ c.surface2 ];
-          selectedLineBgColor = [ c.surface0 ];
-          optionsTextColor = [ c.aqua ];
-          defaultFgColor = [ c.text ];
+        settings = {
+          os.editPreset = "nvim-remote";
+          gui.theme = {
+            activeBorderColor = [
+              c.green
+              "bold"
+            ];
+            inactiveBorderColor = [ c.surface2 ];
+            selectedLineBgColor = [ c.surface0 ];
+            optionsTextColor = [ c.aqua ];
+            defaultFgColor = [ c.text ];
+          };
         };
       };
     };
