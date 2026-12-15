@@ -3,12 +3,17 @@ let
   c = config.theme.colors;
 in
 {
-  flake.modules.darwin.ghostty = {
-    homebrew.casks = [ "ghostty" ];
-  };
+  flake.modules.darwin.ghostty =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.ghostty-bin ];
+    };
 
   flake.modules.homeManager.ghostty =
     { pkgs, ... }:
+    let
+      blur = if pkgs.stdenv.hostPlatform.isDarwin then "macos-glass-regular" else "40";
+    in
     {
       fonts.fontconfig.enable = true;
 
@@ -18,10 +23,12 @@ in
 
       xdg.configFile."ghostty/config".text = ''
         font-family = JetBrainsMono Nerd Font
-        font-size = 14
+        font-size = 10
 
-        window-padding-x = 12
+        window-padding-x = 10
         window-padding-y = 10
+        background-opacity = 0.95
+        background-blur = ${blur}
         macos-titlebar-style = hidden
         macos-option-as-alt = true
         quit-after-last-window-closed = true
