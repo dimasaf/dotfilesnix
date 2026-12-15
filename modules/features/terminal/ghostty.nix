@@ -10,7 +10,7 @@ in
     };
 
   flake.modules.homeManager.ghostty =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       blur = if pkgs.stdenv.hostPlatform.isDarwin then "macos-glass-regular" else "40";
     in
@@ -19,6 +19,9 @@ in
 
       home.packages = [
         pkgs.nerd-fonts.jetbrains-mono
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        pkgs.ghostty
       ];
 
       xdg.configFile."ghostty/config".text = ''
