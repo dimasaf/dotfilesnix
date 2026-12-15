@@ -82,9 +82,9 @@ in
         ];
         config = ''
           sketchybar --bar \
-            height=24 \
+            height=25 \
             margin=12 \
-            y_offset=5 \
+            y_offset=6 \
             corner_radius=8 \
             border_width=1 \
             border_color=${barBorder} \
@@ -95,7 +95,7 @@ in
             topmost=window \
             padding_left=10 \
             padding_right=10 \
-            padding_top=8 \
+            padding_top=10 \
             padding_bottom=8 \
             color=${barBg}
 
