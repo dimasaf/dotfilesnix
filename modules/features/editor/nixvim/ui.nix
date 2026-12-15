@@ -1,4 +1,4 @@
-{ inputs, config, ... }:
+{ inputs, ... }:
 {
   flake.modules.homeManager.nixvim =
     { pkgs, ... }:
@@ -23,7 +23,7 @@
         extraConfigLua = ''
           require("evergarden").setup({
             theme = {
-              variant = "${config.theme.variant}",
+              variant = "fall",
               accent = "green",
             },
             editor = {
