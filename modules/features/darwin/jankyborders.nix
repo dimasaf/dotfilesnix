@@ -7,7 +7,7 @@ in
   flake.modules.darwin.jankyborders = {
     services.jankyborders = {
       enable = true;
-      hidpi = true;
+      hidpi = false;
       style = "round";
       width = 2.5;
       active_color = hex c.green;

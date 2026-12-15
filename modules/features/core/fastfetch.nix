@@ -13,12 +13,8 @@ _: {
           "uptime"
           "packages"
           "shell"
-          "wm"
           "terminal"
           "cpu"
-          "gpu"
-          "memory"
-          "disk"
           "break"
           "colors"
         ];

@@ -2,7 +2,8 @@
 let
   c = config.theme.colors;
   hex = color: builtins.replaceStrings [ "#" ] [ "0xff" ] color;
-  barBg = builtins.replaceStrings [ "#" ] [ "0xe6" ] c.mantle;
+  barBg = builtins.replaceStrings [ "#" ] [ "0xa6" ] c.base;
+  barBorder = builtins.replaceStrings [ "#" ] [ "0x66" ] c.surface2;
 in
 {
   flake.modules.darwin.sketchybar =
@@ -86,9 +87,9 @@ in
             y_offset=5 \
             corner_radius=8 \
             border_width=1 \
-            border_color=${hex c.surface2} \
+            border_color=${barBorder} \
             shadow=on \
-            blur_radius=1 \
+            blur_radius=2 \
             position=top \
             sticky=on \
             topmost=window \

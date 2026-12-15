@@ -19,18 +19,20 @@ _: {
 
           gaps = {
             inner = {
-              horizontal = 8;
-              vertical = 8;
+              horizontal = 12;
+              vertical = 12;
             };
             outer = {
               left = 12;
-              bottom = 8;
-              top = 40;
+              bottom = 12;
+              top = 42;
               right = 12;
             };
           };
 
           mode.main.binding = {
+            cmd-h = [ ]; # Disable macOS "Hide Application"
+
             alt-enter = "exec-and-forget open -na Ghostty";
             alt-b = "exec-and-forget open -a Dia";
 
