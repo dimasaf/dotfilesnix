@@ -13,6 +13,8 @@
       globals = {
         mapleader = " ";
         maplocalleader = " ";
+        loaded_netrw = 1;
+        loaded_netrwPlugin = 1;
       };
 
       opts = {
@@ -44,6 +46,13 @@
         splitbelow = true;
         scrolloff = 8;
         sidescrolloff = 8;
+
+        foldmethod = "expr";
+        foldexpr = "v:lua.vim.treesitter.foldexpr()";
+        foldtext = "";
+        foldlevel = 99;
+        foldlevelstart = 99;
+        foldenable = true;
       };
 
       clipboard.register = "unnamedplus";
@@ -94,6 +103,24 @@
           key = "<leader>q";
           action = "<cmd>q<cr>";
           options.desc = "Quit window";
+        }
+        {
+          mode = "n";
+          key = "<leader>-";
+          action = "<C-W>s";
+          options = {
+            desc = "Split window below";
+            remap = true;
+          };
+        }
+        {
+          mode = "n";
+          key = "<leader>|";
+          action = "<C-W>v";
+          options = {
+            desc = "Split window right";
+            remap = true;
+          };
         }
         {
           mode = "v";
@@ -158,9 +185,14 @@
           };
         }
         {
-          mode = "n";
+          mode = [
+            "n"
+            "i"
+            "x"
+            "s"
+          ];
           key = "<D-s>";
-          action = "<cmd>w<cr>";
+          action = "<cmd>w<cr><esc>";
           options = {
             desc = "Save file";
             silent = true;
@@ -247,7 +279,7 @@
         {
           mode = "n";
           key = "<leader>bd";
-          action = "<cmd>bdelete<cr>";
+          action.__raw = "function() Snacks.bufdelete() end";
           options.desc = "Delete buffer";
         }
       ];

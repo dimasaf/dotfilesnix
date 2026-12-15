@@ -2,7 +2,7 @@ _: {
   flake.modules.homeManager.base =
     { pkgs, ... }:
     let
-      isDarwin = pkgs.stdenv.isDarwin;
+      inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
       rebuild = pkgs.writeShellScriptBin "rebuild" (
         if isDarwin then

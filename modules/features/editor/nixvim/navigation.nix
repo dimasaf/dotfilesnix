@@ -4,53 +4,6 @@ _: {
       plugins = {
         tmux-navigator.enable = true;
 
-        telescope = {
-          enable = true;
-          extensions.fzf-native.enable = true;
-          keymaps = {
-            "<leader>ff" = {
-              action = "find_files";
-              options.desc = "Find files";
-            };
-            "<leader>fg" = {
-              action = "live_grep";
-              options.desc = "Live grep";
-            };
-            "<leader>fb" = {
-              action = "buffers";
-              options.desc = "List buffers";
-            };
-            "<leader>fh" = {
-              action = "help_tags";
-              options.desc = "Help tags";
-            };
-            "<leader>fr" = {
-              action = "oldfiles";
-              options.desc = "Recent files";
-            };
-            "<leader>fw" = {
-              action = "grep_string";
-              options.desc = "Grep word under cursor";
-            };
-            "<leader>fd" = {
-              action = "diagnostics";
-              options.desc = "Workspace diagnostics";
-            };
-            "<leader>fs" = {
-              action = "lsp_document_symbols";
-              options.desc = "Document symbols";
-            };
-          };
-        };
-
-        harpoon = {
-          enable = true;
-          settings.settings = {
-            save_on_toggle = true;
-            sync_on_ui_close = true;
-          };
-        };
-
         flash.enable = true;
 
         grug-far = {
@@ -88,14 +41,14 @@ _: {
                     icon = "󰊢 ";
                   }
                   {
-                    __unkeyed-1 = "<leader>h";
-                    group = "harpoon";
-                    icon = "󱡀 ";
-                  }
-                  {
                     __unkeyed-1 = "<leader>s";
                     group = "search/replace";
                     icon = "󰛔 ";
+                  }
+                  {
+                    __unkeyed-1 = "<leader>u";
+                    group = "ui/toggle";
+                    icon = "󰔡 ";
                   }
                   {
                     __unkeyed-1 = "<leader>x";
@@ -153,15 +106,133 @@ _: {
       keymaps = [
         {
           mode = "n";
+          key = "<leader><Space>";
+          action.__raw = "function() Snacks.picker.smart() end";
+          options.desc = "Smart find files";
+        }
+        {
+          mode = "n";
+          key = "<leader>ff";
+          action.__raw = "function() Snacks.picker.files() end";
+          options.desc = "Find files";
+        }
+        {
+          mode = "n";
+          key = "<leader>fg";
+          action.__raw = "function() Snacks.picker.grep() end";
+          options.desc = "Live grep";
+        }
+        {
+          mode = "n";
+          key = "<leader>fb";
+          action.__raw = "function() Snacks.picker.buffers() end";
+          options.desc = "List buffers";
+        }
+        {
+          mode = "n";
+          key = "<leader>fh";
+          action.__raw = "function() Snacks.picker.help() end";
+          options.desc = "Help tags";
+        }
+        {
+          mode = "n";
+          key = "<leader>fr";
+          action.__raw = "function() Snacks.picker.recent() end";
+          options.desc = "Recent files";
+        }
+        {
+          mode = "n";
+          key = "<leader>fp";
+          action.__raw = "function() Snacks.picker.projects() end";
+          options.desc = "Projects";
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<leader>fw";
+          action.__raw = "function() Snacks.picker.grep_word() end";
+          options.desc = "Grep word or selection";
+        }
+        {
+          mode = "n";
+          key = "<leader>fd";
+          action.__raw = "function() Snacks.picker.diagnostics() end";
+          options.desc = "Workspace diagnostics";
+        }
+        {
+          mode = "n";
+          key = "<leader>fs";
+          action.__raw = "function() Snacks.picker.lsp_symbols() end";
+          options.desc = "Document symbols";
+        }
+        {
+          mode = "n";
           key = "<leader>e";
           action.__raw = "function() Snacks.explorer() end";
           options.desc = "Toggle file explorer";
         }
         {
           mode = "n";
+          key = "<leader>h";
+          action.__raw = ''
+            function()
+              for _, explorer in ipairs(Snacks.picker.get({ source = "explorer" })) do
+                explorer:close()
+              end
+              Snacks.dashboard()
+            end
+          '';
+          options.desc = "Home dashboard";
+        }
+        {
+          mode = "n";
           key = "<leader>gg";
           action.__raw = "function() Snacks.lazygit() end";
           options.desc = "Lazygit";
+        }
+        {
+          mode = "n";
+          key = "<leader>gS";
+          action.__raw = "function() Snacks.picker.git_status() end";
+          options.desc = "Git status";
+        }
+        {
+          mode = "n";
+          key = "<leader>gl";
+          action.__raw = "function() Snacks.picker.git_log() end";
+          options.desc = "Git log";
+        }
+        {
+          mode = "n";
+          key = "<leader>gL";
+          action.__raw = "function() Snacks.picker.git_log_file() end";
+          options.desc = "Git log (current file)";
+        }
+        {
+          mode = "n";
+          key = "<leader>gB";
+          action.__raw = "function() Snacks.picker.git_branches() end";
+          options.desc = "Git branches";
+        }
+        {
+          mode = "n";
+          key = "<leader>gi";
+          action.__raw = "function() Snacks.picker.gh_issue() end";
+          options.desc = "GitHub Issues (open)";
+        }
+        {
+          mode = "n";
+          key = "<leader>gI";
+          action.__raw = "function() Snacks.picker.gh_issue({ state = 'all' }) end";
+          options.desc = "GitHub Issues (all)";
+        }
+        {
+          mode = "n";
+          key = "<leader>gP";
+          action.__raw = "function() Snacks.picker.gh_pr() end";
+          options.desc = "GitHub PRs (open)";
         }
         {
           mode = "n";
@@ -187,42 +258,6 @@ _: {
           key = "<C-_>";
           action.__raw = "function() Snacks.terminal() end";
           options.desc = "Toggle terminal";
-        }
-        {
-          mode = "n";
-          key = "<leader>ha";
-          action.__raw = "function() require('harpoon'):list():add() end";
-          options.desc = "Harpoon add file";
-        }
-        {
-          mode = "n";
-          key = "<leader>hh";
-          action.__raw = "function() local h = require('harpoon'); h.ui:toggle_quick_menu(h:list()) end";
-          options.desc = "Harpoon menu";
-        }
-        {
-          mode = "n";
-          key = "<leader>1";
-          action.__raw = "function() require('harpoon'):list():select(1) end";
-          options.desc = "Harpoon file 1";
-        }
-        {
-          mode = "n";
-          key = "<leader>2";
-          action.__raw = "function() require('harpoon'):list():select(2) end";
-          options.desc = "Harpoon file 2";
-        }
-        {
-          mode = "n";
-          key = "<leader>3";
-          action.__raw = "function() require('harpoon'):list():select(3) end";
-          options.desc = "Harpoon file 3";
-        }
-        {
-          mode = "n";
-          key = "<leader>4";
-          action.__raw = "function() require('harpoon'):list():select(4) end";
-          options.desc = "Harpoon file 4";
         }
         {
           mode = [
