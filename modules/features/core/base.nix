@@ -33,6 +33,22 @@ _: {
             exec home-manager switch --flake "$HOME/dotfiles#$host" "$@"
           ''
       );
+
+      cleanup = pkgs.writeShellScriptBin "cleanup" ''
+        set -euo pipefail
+        if [ "$#" -eq 0 ]; then
+          gc_args=(-d)
+        elif [[ "$1" == -* ]]; then
+          gc_args=("$@")
+        else
+          gc_args=(--delete-older-than "$1")
+        fi
+
+        rm -f "$HOME/dotfiles/result"
+        nix-collect-garbage "''${gc_args[@]}"
+        ${if isDarwin then ''sudo nix-collect-garbage "''${gc_args[@]}"'' else ""}
+        nix store optimise
+      '';
     in
     {
       home = {
@@ -48,6 +64,7 @@ _: {
           ++ [
             rebuild
             switch
+            cleanup
           ];
       };
 
