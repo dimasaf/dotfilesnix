@@ -27,7 +27,7 @@ in
 
         window-padding-x = 10
         window-padding-y = 10
-        background-opacity = 0.95
+        background-opacity = 0.94
         background-blur = ${blur}
         macos-titlebar-style = hidden
         macos-option-as-alt = true

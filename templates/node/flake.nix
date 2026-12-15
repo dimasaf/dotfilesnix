@@ -26,7 +26,7 @@
         { pkgs }:
         let
           # Switch version: nodejs_20, nodejs_22, nodejs_24
-          nodePkg = pkgs.nodejs_22;
+          nodePkg = pkgs.nodejs_24;
         in
         {
           default = pkgs.mkShellNoCC {

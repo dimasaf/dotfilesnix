@@ -7,7 +7,7 @@ in
     { pkgs, ... }:
     {
       programs.tmux = {
-        enable = true;
+        enable = false;
         prefix = "C-a";
         mouse = true;
         baseIndex = 1;
