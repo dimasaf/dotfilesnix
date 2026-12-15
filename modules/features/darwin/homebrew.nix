@@ -17,7 +17,15 @@
         upgrade = false;
         cleanup = "none";
       };
-      casks = [ "antigravity-cli" ];
+      taps = [
+        "can1357/tap"
+      ];
+      brews = [
+        "can1357/tap/omp"
+      ];
+      casks = [
+        "antigravity-cli"
+      ];
       masApps = { };
     };
   };
