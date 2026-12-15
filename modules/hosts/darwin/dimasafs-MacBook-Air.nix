@@ -1,9 +1,10 @@
 { inputs, config, ... }:
 let
   inherit (config.meta) username;
+  dotfilesTarget = "dimasafs-MacBook-Air";
 in
 {
-  flake.darwinConfigurations."dimasafs-MacBook-Air" = inputs.nix-darwin.lib.darwinSystem {
+  flake.darwinConfigurations.${dotfilesTarget} = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       inputs.home-manager.darwinModules.home-manager
       config.flake.modules.darwin.base
@@ -37,6 +38,7 @@ in
             tmux
             yazi
             nixvim
+            { _module.args = { inherit dotfilesTarget; }; }
           ];
         };
       }
