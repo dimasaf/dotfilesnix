@@ -12,7 +12,6 @@
         omp
         rtk
         skills
-        tuicr
       ];
 
       home.file = {
