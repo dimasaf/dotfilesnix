@@ -1,6 +1,13 @@
 {
   description = "Multi-platform dotfiles (Nix Flakes + flake-parts + Dendritic Pattern)";
 
+  nixConfig = {
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -32,6 +39,9 @@
       url = "github:everviolet/nvim";
       flake = false;
     };
+
+    # Keep upstream nixpkgs pin to hit cache.numtide.com prebuilt binaries.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
