@@ -84,12 +84,12 @@ in
           sketchybar --bar \
             height=25 \
             margin=12 \
-            y_offset=6 \
+            y_offset=10 \
             corner_radius=8 \
             border_width=1 \
             border_color=${barBorder} \
             shadow=on \
-            blur_radius=2 \
+            blur_radius=1 \
             position=top \
             sticky=on \
             topmost=window \

@@ -23,10 +23,10 @@ _: {
               vertical = 12;
             };
             outer = {
-              left = 12;
-              bottom = 12;
-              top = 44;
-              right = 12;
+              left = 14;
+              bottom = 14;
+              top = 48;
+              right = 14;
             };
           };
 
