@@ -24,8 +24,8 @@ _: {
             };
             outer = {
               left = 14;
-              bottom = 14;
-              top = 48;
+              bottom = 12;
+              top = 50;
               right = 14;
             };
           };

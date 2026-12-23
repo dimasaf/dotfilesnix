@@ -35,6 +35,7 @@ _: {
             g = "git";
             gs = "git status -sb";
             gd = "git diff";
+            yz = "yazi";
           };
 
           initContent = ''

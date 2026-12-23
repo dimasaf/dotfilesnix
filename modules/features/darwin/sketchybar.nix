@@ -1,8 +1,8 @@
-{ config, ... }:
+{ inputs, config, ... }:
 let
   c = config.theme.colors;
   hex = color: builtins.replaceStrings [ "#" ] [ "0xff" ] color;
-  barBg = builtins.replaceStrings [ "#" ] [ "0xa6" ] c.base;
+  barBg = builtins.replaceStrings [ "#" ] [ "0x99" ] c.base;
   barBorder = builtins.replaceStrings [ "#" ] [ "0x66" ] c.surface2;
 in
 {
@@ -70,6 +70,8 @@ in
 
     in
     {
+      imports = [ inputs.spoticow.darwinModules.default ];
+
       fonts.packages = [
         pkgs.nerd-fonts.jetbrains-mono
       ];
@@ -156,7 +158,7 @@ in
               padding_left=10 \
               script="${frontAppScript}"
 
-          sketchybar --add item clock right \
+          sketchybar --add item clock center \
             --set clock \
               update_freq=30 \
               script="${clockScript}"
@@ -167,8 +169,23 @@ in
               update_freq=120 \
               script="${batteryScript}"
 
+          sketchybar --add item spoticow right \
+            --set spoticow \
+              drawing=off \
+              icon="󰎈" \
+              icon.color=${hex c.green} \
+              label.color=${hex c.text} \
+              label.max_chars=80 \
+              padding_right=10 \
+              click_script="/usr/bin/pkill -USR1 -f '[s]poticow --sketchybar'"
+
           sketchybar --update
         '';
+      };
+
+      services.spoticow = {
+        enable = true;
+        offset = "-800ms";
       };
     };
 }

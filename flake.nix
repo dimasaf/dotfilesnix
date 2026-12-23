@@ -42,6 +42,11 @@
 
     # Keep upstream nixpkgs pin to hit cache.numtide.com prebuilt binaries.
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    spoticow = {
+      url = "github:dimasaf/spoticow";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
