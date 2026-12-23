@@ -5,6 +5,7 @@ _: {
       home.packages = with pkgs; [
         ffmpeg
         go
+        nodejs
       ];
     };
 }
