@@ -9,7 +9,7 @@ _: {
           wallpaper = [
             {
               monitor = "";
-              path = "${config.home.homeDirectory}/Pictures/wallpapers/eclipse.jpg";
+              path = "${config.home.homeDirectory}/Pictures/wallpapers/miaw.jpg";
               fit_mode = "cover";
             }
           ];

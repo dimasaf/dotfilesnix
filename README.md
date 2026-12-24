@@ -1,6 +1,20 @@
 # Nix dotfiles
 
-Personal dotfiles for Apple Silicon macOS (nix-darwin) and x86-64 NixOS. Both platforms compose shared Home Manager and system features through `flake-parts` and the Dendritic Pattern.
+Personal dotfiles Both MacOs and NixOs platforms compose shared Home Manager and system features through `flake-parts` and the Dendritic Pattern.
+
+## Gallery
+
+NixOS Screenshot
+![Nix desktop](screenshots/nixos.png)
+
+MacOs Screenshot
+
+## Philosophy
+
+- **Consistent**
+- **Shared Identity**
+- **Plug and Play in Different Machine**
+- **Declarative, Declarative, Declarative**
 
 ## Prerequisites
 
@@ -26,19 +40,18 @@ templates/         # Standalone project flakes for Node.js, Go, and Java
 
 ## What's included
 
-| Category           | Tools and settings                                                                      |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Core CLI           | bat, eza, fd, jq, ripgrep, btop, Fastfetch, `nh` (`nom` + `nvd`)                        |
-| Shell              | Zsh, Starship, fzf, autojump, direnv and nix-direnv                                     |
-| Terminal and files | Ghostty, JetBrainsMono Nerd Font, Yazi                                                  |
-| Editor             | Neovim via Nixvim, Evergarden, LSP, completion, formatting, and linting                 |
-| Git                | Git, Delta, GitHub CLI, Lazygit                                                         |
-| Development        | Go, Node.js, Bun, FFmpeg; standalone dev-shell templates for Node.js, Go, and Java      |
-| AI workflow        | OMP, Antigravity (`agy`), agent-browser, RTK, skills                                    |
-| macOS desktop      | AeroSpace, SketchyBar, JankyBorders, system defaults, Touch ID for `sudo`, Homebrew     |
-| NixOS desktop      | Hyprland (Lua config), Waybar, Fuzzel, Mako, Hyprpaper, Firefox, Ly, PipeWire           |
-| NixOS system       | Flake-only (`nix.channel.enable = false`), `nix-ld`, Tailscale, SSH on `tailscale0`, zramSwap |
-| Repository tooling | `nix develop` for `nixd`, `nixfmt`, `statix`, and `deadnix`                             |
+| Category           | Tools and settings                                               |
+| ------------------ | ---------------------------------------------------------------- |
+| Core CLI           | bat, eza, fd, jq, ripgrep, btop, Fastfetch, `nh` (`nom` + `nvd`) |
+| Shell              | Zsh, Starship, fzf, autojump, direnv and nix-direnv              |
+| Terminal and files | Ghostty, Yazi                                                    |
+| Editor             | Neovim via Nixvim, LSP, completion, formatting, and linting      |
+| Git                | Git, gh, Delta, Lazygit                                          |
+| Development        | Go, Node.js, Bun;                                                |
+| AI workflow        | OMP, Antigravity (`agy`), agent-browser, RTK, skills             |
+| macOS desktop      | AeroSpace, SketchyBar, JankyBorders, nix-homebrew                |
+| NixOS desktop      | Hyprland, Waybar, Fuzzel, Hyprpaper, Firefox, Ly, PipeWire       |
+| Repository tooling | `nix develop` for `nixd`, `nixfmt`, `statix`, and `deadnix`      |
 
 ## Configuration
 
@@ -59,7 +72,7 @@ templates/         # Standalone project flakes for Node.js, Go, and Java
 Run from the checkout on the first switch, substituting `[host]` with the matching target name:
 
 ```sh
-# macOS (nix-darwin)
+# macOS
 darwin-rebuild build --flake .#[host]
 sudo darwin-rebuild switch --flake .#[host]
 
@@ -79,8 +92,6 @@ To validate changes before switching, run `nix fmt` and `nix flake check`. CI al
 ### AI workflow
 
 - **First activation:** Home Manager installs shared rules at `~/.omp/agent/AGENTS.md` and `~/.gemini/config/AGENTS.md`. Conflicting regular files are backed up with a `.backup` suffix on both macOS and NixOS. Move any existing backups or unmanaged symlinks out of the way first, and merge rules you want to keep into the [shared source](modules/features/dev/_files/AGENTS.md).
-- **Migrating from Homebrew (macOS):** After switching, open a fresh shell and run `type -a omp agy`. Once both Nix binaries work, uninstall only the old Homebrew copies if present: `brew uninstall can1357/tap/omp` and `brew uninstall --cask antigravity-cli`. Recheck the paths and leave global Homebrew cleanup off.
-- **Browser setup:** The Nix package supplies Chromium on Linux. On macOS, run `agent-browser install` if no compatible browser is available, or use `--executable-path` with an existing Chrome binary. For parallel work, use a distinct `agent-browser --session <name>` in each worktree and close that session when done. Use a test profile rather than attaching to your signed-in browser.
 
 ## Nix and Dendritic references
 
