@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            target: homeConfigurations.dimasaf@linux.activationPackage.drvPath
+            target: nixosConfigurations.homenix.config.system.build.toplevel.drvPath
           - os: macos-latest
             target: darwinConfigurations.dimasafs-MacBook-Air.config.system.build.toplevel.drvPath
 

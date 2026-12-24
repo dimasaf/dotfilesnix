@@ -1,6 +1,7 @@
 _: {
   flake.modules.homeManager.base =
     {
+      config,
       dotfilesTarget,
       lib,
       pkgs,
@@ -9,20 +10,23 @@ _: {
     let
       inherit (pkgs.stdenv.hostPlatform) isDarwin;
       flakeRef = ''"$HOME/dotfiles#"${lib.escapeShellArg dotfilesTarget}'';
+      nhSubcmd = if isDarwin then "darwin" else "os";
 
       rebuild = pkgs.writeShellScriptBin "rebuild" ''
-        exec ${if isDarwin then "darwin-rebuild" else "home-manager"} build --flake ${flakeRef} "$@"
+        exec nh ${nhSubcmd} build ${flakeRef} "$@"
       '';
 
       switch = pkgs.writeShellScriptBin "switch" ''
-        exec ${if isDarwin then "sudo darwin-rebuild" else "home-manager"} switch --flake ${flakeRef} "$@"
+        exec nh ${nhSubcmd} switch ${flakeRef} "$@"
       '';
 
       cleanup = pkgs.writeShellScriptBin "cleanup" ''
-        if [[ $# -gt 0 && $1 != -* ]]; then
-          set -- --delete-older-than "$@"
+        if [[ $# -eq 0 ]]; then
+          set -- --keep 5
+        elif [[ $1 != -* ]]; then
+          set -- --keep-since "$@"
         fi
-        exec nix-collect-garbage "$@"
+        exec nh clean all "$@"
       '';
     in
     {
@@ -43,7 +47,14 @@ _: {
           ];
       };
 
-      programs.home-manager.enable = true;
+      programs = {
+        home-manager.enable = true;
+        nh = {
+          enable = true;
+          flake = "${config.home.homeDirectory}/dotfiles";
+        };
+      };
+
       xdg.enable = true;
     };
 }
