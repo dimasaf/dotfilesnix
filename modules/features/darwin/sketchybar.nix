@@ -1,6 +1,7 @@
 { inputs, config, ... }:
 let
   c = config.theme.colors;
+  f = config.theme.fonts;
   hex = color: builtins.replaceStrings [ "#" ] [ "0xff" ] color;
   barBg = builtins.replaceStrings [ "#" ] [ "0x99" ] c.base;
   barBorder = builtins.replaceStrings [ "#" ] [ "0x66" ] c.surface2;
@@ -102,11 +103,11 @@ in
             color=${barBg}
 
           sketchybar --default \
-            icon.font="JetBrainsMono Nerd Font:Bold:12.0" \
+            icon.font="${f.mono}:Bold:12.0" \
             icon.color=${hex c.text} \
             icon.padding_left=6 \
             icon.padding_right=4 \
-            label.font="JetBrainsMono Nerd Font:Medium:11.0" \
+            label.font="${f.mono}:Medium:11.0" \
             label.color=${hex c.text} \
             label.padding_left=4 \
             label.padding_right=6 \

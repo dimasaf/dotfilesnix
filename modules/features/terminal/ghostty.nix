@@ -1,6 +1,7 @@
 { config, ... }:
 let
   c = config.theme.colors;
+  f = config.theme.fonts;
 in
 {
   flake.modules.darwin.ghostty =
@@ -25,7 +26,7 @@ in
       ];
 
       xdg.configFile."ghostty/config".text = ''
-        font-family = JetBrainsMono Nerd Font
+        font-family = ${f.mono}
         font-size = 10
 
         window-padding-x = 10
