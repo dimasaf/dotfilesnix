@@ -92,6 +92,7 @@ To validate changes before switching, run `nix fmt` and `nix flake check`. CI al
 ### AI workflow
 
 - **First activation:** Home Manager installs shared rules at `~/.omp/agent/AGENTS.md` and `~/.gemini/config/AGENTS.md`. Conflicting regular files are backed up with a `.backup` suffix on both macOS and NixOS. Move any existing backups or unmanaged symlinks out of the way first, and merge rules you want to keep into the [shared source](modules/features/dev/_files/AGENTS.md).
+- **OMP:** Home Manager links [MCP, extensions and skills](modules/features/dev/_files/omp/agent/) into `~/.omp/agent/` without replacing unrelated files. It sets `PI_CONFIG_FILES` to `~/.omp/agent/home-manager.yml`, an overlay sourced from [config.yml](modules/features/dev/_files/omp/agent/config.yml). These values override project and local settings. Edit the dotfiles source for managed values; OMP can still save other preferences to its own `config.yml`. After switching, open a fresh shell and restart OMP for `/vibe` (Hybrid) and `/vibe-super` (adaptive).
 
 ## Nix and Dendritic references
 
