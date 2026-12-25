@@ -15,6 +15,8 @@ _: {
           "shell"
           "terminal"
           "cpu"
+          "memory"
+          "disk"
           "break"
           "colors"
         ];

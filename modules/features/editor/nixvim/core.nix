@@ -32,7 +32,8 @@
         tabstop = 2;
         smartindent = true;
         breakindent = true;
-        wrap = false;
+        wrap = true;
+        linebreak = true;
 
         ignorecase = true;
         smartcase = true;
@@ -92,6 +93,32 @@
       ];
 
       keymaps = [
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "j";
+          action = "v:count == 0 ? 'gj' : 'j'";
+          options = {
+            desc = "Move down (wrap-aware)";
+            expr = true;
+            silent = true;
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "k";
+          action = "v:count == 0 ? 'gk' : 'k'";
+          options = {
+            desc = "Move up (wrap-aware)";
+            expr = true;
+            silent = true;
+          };
+        }
         {
           mode = "n";
           key = "<Esc>";

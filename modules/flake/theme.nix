@@ -25,4 +25,12 @@
     };
     description = "Shared Evergarden palette tokens.";
   };
+
+  options.theme.fonts = lib.mkOption {
+    type = lib.types.attrsOf lib.types.str;
+    default = {
+      mono = "JetBrainsMono Nerd Font";
+    };
+    description = "Shared font family tokens.";
+  };
 }

@@ -1,10 +1,12 @@
-{ inputs, config, ... }:
-let
-  inherit (config.meta) username;
-in
+{ inputs, ... }:
 {
   flake.modules.homeManager.nixvim =
-    { config, pkgs, ... }:
+    {
+      config,
+      dotfilesTarget,
+      pkgs,
+      ...
+    }:
     let
       flakeExpr = "(builtins.getFlake \"${config.home.homeDirectory}/dotfiles\")";
     in
@@ -60,12 +62,13 @@ in
                   // (
                     if pkgs.stdenv.hostPlatform.isDarwin then
                       {
-                        nix_darwin.expr = "${flakeExpr}.darwinConfigurations.\"dimasafs-MacBook-Air\".options";
-                        home_manager.expr = "${flakeExpr}.darwinConfigurations.\"dimasafs-MacBook-Air\".options.home-manager.users.type.getSubOptions []";
+                        nix_darwin.expr = "${flakeExpr}.darwinConfigurations.\"${dotfilesTarget}\".options";
+                        home_manager.expr = "${flakeExpr}.darwinConfigurations.\"${dotfilesTarget}\".options.home-manager.users.type.getSubOptions []";
                       }
                     else
                       {
-                        home_manager.expr = "${flakeExpr}.homeConfigurations.\"${username}@linux\".options";
+                        nixos.expr = "${flakeExpr}.nixosConfigurations.\"${dotfilesTarget}\".options";
+                        home_manager.expr = "${flakeExpr}.nixosConfigurations.\"${dotfilesTarget}\".options.home-manager.users.type.getSubOptions []";
                       }
                   );
                 };
