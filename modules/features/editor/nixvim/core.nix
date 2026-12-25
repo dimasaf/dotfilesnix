@@ -318,6 +318,12 @@
           action.__raw = "function() Snacks.bufdelete() end";
           options.desc = "Delete buffer";
         }
+        {
+          mode = "n";
+          key = "<leader>bo";
+          action.__raw = "function() Snacks.bufdelete.all() end";
+          options.desc = "Delete all buffers";
+        }
       ];
     };
   };

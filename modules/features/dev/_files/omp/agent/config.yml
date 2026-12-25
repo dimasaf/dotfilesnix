@@ -1,0 +1,28 @@
+modelRoles:
+  default: openai-codex/gpt-6.2-sol:medium
+composer:
+  shape: box
+  tokenRate: false
+  providerIcon: false
+  bar:
+    - mode
+    - path
+    - git
+    - pr
+    - collab
+    - stream
+    - cost
+theme:
+  dark: dark-forest
+  light: dark-forest
+setupVersion: 3
+symbolPreset: unicode
+colorBlindMode: false
+statusLine:
+  separator: slash
+tui:
+  screen: inline
+defaultThinkingLevel: medium
+hideThinkingBlock: false
+bash:
+  gitGuard: true
