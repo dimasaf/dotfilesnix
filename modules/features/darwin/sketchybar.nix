@@ -11,27 +11,39 @@ in
     { pkgs, ... }:
     let
       workspaceScript = pkgs.writeShellScript "sketchybar-aerospace" ''
-        SID="$1"
         FOCUSED="''${FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused 2>/dev/null || echo 1)}"
+        NON_EMPTY=" $(aerospace list-workspaces --monitor all --empty no 2>/dev/null | tr '\n' ' ') "
 
-        if [ "$SID" = "$FOCUSED" ]; then
-          sketchybar --set "$NAME" \
-            drawing=on \
-            background.drawing=on \
-            background.color=${hex c.green} \
-            label.color=${hex c.crust}
-        else
-          if [ "$SID" -le 3 ] || aerospace list-windows --workspace "$SID" 2>/dev/null | grep -q .; then
-            DRAW=on
+        ARGS=()
+        for sid in 1 2 3 4 5 6 7 8 9; do
+          if [ "$sid" = "$FOCUSED" ]; then
+            ARGS+=(
+              --set "space.$sid"
+              drawing=on
+              background.drawing=on
+              background.color=${hex c.green}
+              label.color=${hex c.crust}
+            )
           else
-            DRAW=off
-          fi
+            if [ "$sid" -le 3 ]; then
+              DRAW=on
+            else
+              case "$NON_EMPTY" in
+                *" $sid "*) DRAW=on ;;
+                *) DRAW=off ;;
+              esac
+            fi
 
-          sketchybar --set "$NAME" \
-            drawing="$DRAW" \
-            background.drawing=off \
-            label.color=${hex c.subtext0}
-        fi
+            ARGS+=(
+              --set "space.$sid"
+              drawing="$DRAW"
+              background.drawing=off
+              label.color=${hex c.subtext0}
+            )
+          fi
+        done
+
+        sketchybar "''${ARGS[@]}"
       '';
 
       frontAppScript = pkgs.writeShellScript "sketchybar-front-app" ''
@@ -117,6 +129,7 @@ in
           sketchybar --add event aerospace_workspace_change
 
           FOCUSED="$(aerospace list-workspaces --focused 2>/dev/null || echo 1)"
+          NON_EMPTY=" $(aerospace list-workspaces --monitor all --empty no 2>/dev/null | tr '\n' ' ') "
 
           for sid in 1 2 3 4 5 6 7 8 9; do
             if [ "$sid" = "$FOCUSED" ]; then
@@ -125,10 +138,13 @@ in
               BG_COLOR=${hex c.green}
               LBL_COLOR=${hex c.crust}
             else
-              if [ "$sid" -le 3 ] || aerospace list-windows --workspace "$sid" 2>/dev/null | grep -q .; then
+              if [ "$sid" -le 3 ]; then
                 DRAW=on
               else
-                DRAW=off
+                case "$NON_EMPTY" in
+                  *" $sid "*) DRAW=on ;;
+                  *) DRAW=off ;;
+                esac
               fi
               BG_DRAW=off
               BG_COLOR=${hex c.surface0}
@@ -136,7 +152,6 @@ in
             fi
 
             sketchybar --add item "space.$sid" left \
-              --subscribe "space.$sid" aerospace_workspace_change front_app_switched \
               --set "space.$sid" \
                 drawing="$DRAW" \
                 label="$sid" \
@@ -146,9 +161,15 @@ in
                 icon.drawing=off \
                 background.drawing="$BG_DRAW" \
                 background.color="$BG_COLOR" \
-                click_script="aerospace workspace $sid" \
-                script="${workspaceScript} $sid"
+                click_script="aerospace workspace $sid"
           done
+
+          sketchybar --add item space_observer left \
+            --subscribe space_observer aerospace_workspace_change \
+            --set space_observer \
+              drawing=off \
+              updates=on \
+              script="${workspaceScript}"
 
           sketchybar --add item front_app left \
             --subscribe front_app front_app_switched \
