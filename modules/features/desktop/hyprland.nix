@@ -30,6 +30,7 @@ in
         Alt + Shift + Tab     Move workspace to next monitor
         Super + Shift + S     Screenshot area to clipboard
         Print                 Screenshot full screen to clipboard
+        Super + Shift + G     Toggle gaming mode (disable Alt binds)
         Alt + Shift + E       Exit Hyprland (logout)
         Alt + Shift + /       Show this shortcut list
         EOF
@@ -65,7 +66,7 @@ in
         extraConfig = ''
           hl.monitor({
             output = "",
-            mode = "preferred",
+            mode = "highrr",
             position = "auto",
             scale = 1,
           })
@@ -131,6 +132,11 @@ in
               disable_splash_rendering = true,
               force_default_wallpaper = 0,
               background_color = "rgb(${stripHash c.base})",
+              vrr = 2,
+            },
+
+            render = {
+              direct_scanout = 1,
             },
           })
 
@@ -210,6 +216,15 @@ in
 
           hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
           hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+          -- Gaming submap disables Alt window-manager binds so in-game Alt shortcuts pass through.
+          hl.bind("SUPER + SHIFT + G", hl.dsp.submap("gaming"))
+          hl.define_submap("gaming", function()
+            hl.bind("SUPER + SHIFT + G", hl.dsp.submap("reset"))
+            hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+            hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+            hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+          end)
         '';
       };
     };

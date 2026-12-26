@@ -32,6 +32,7 @@ in
 
           modules-left = [
             "hyprland/workspaces"
+            "hyprland/submap"
             "hyprland/window"
           ];
           modules-center = [ "clock" ];
@@ -52,6 +53,11 @@ in
               2
               3
             ];
+          };
+
+          "hyprland/submap" = {
+            format = "󰊗 {}";
+            tooltip = false;
           };
 
           "hyprland/window" = {
@@ -148,6 +154,15 @@ in
           #window {
             padding: 0 10px;
             color: ${c.aqua};
+          }
+
+          #submap {
+            padding: 0 8px;
+            margin: 3px 0;
+            border-radius: 6px;
+            background-color: ${c.yellow};
+            color: ${c.crust};
+            font-weight: 700;
           }
 
           #clock {
