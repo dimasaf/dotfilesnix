@@ -1,6 +1,7 @@
 { config, ... }:
 let
   c = config.theme.colors;
+  s = config.theme.style.bar;
   f = config.theme.fonts;
 in
 {
@@ -114,9 +115,9 @@ in
           }
 
           window#waybar {
-            background-color: rgba(35, 42, 46, 0.72);
-            border: 1px solid rgba(71, 82, 88, 0.45);
-            border-radius: 8px;
+            background-color: ${s.background};
+            border: 1px solid ${s.border};
+            border-radius: ${toString s.radius}px;
             color: ${c.text};
           }
 

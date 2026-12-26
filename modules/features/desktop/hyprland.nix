@@ -1,6 +1,7 @@
 { config, ... }:
 let
   c = config.theme.colors;
+  s = config.theme.style;
   f = config.theme.fonts;
 in
 {
@@ -8,6 +9,11 @@ in
     { lib, pkgs, ... }:
     let
       stripHash = lib.removePrefix "#";
+      luaBool = b: if b then "true" else "false";
+      activeBorder =
+        if s.window.activeBorder != null then s.window.activeBorder else "rgb(${stripHash c.green})";
+      inactiveBorder =
+        if s.window.inactiveBorder != null then s.window.inactiveBorder else "rgb(${stripHash c.surface1})";
       keybindsHelp = pkgs.writeShellScript "hypr-keybinds-help" ''
         cat <<'EOF' | fuzzel --dmenu --prompt "󰌌 Shortcuts ❯ " --width 58 --lines 18
         Alt + Enter           Open Ghostty terminal
@@ -78,22 +84,35 @@ in
 
           hl.config({
             general = {
-              gaps_in = 6,
-              gaps_out = 12,
-              border_size = 2,
+              gaps_in = ${toString s.window.gapsIn},
+              gaps_out = ${toString s.window.gapsOut},
+              border_size = ${toString s.window.borderSize},
               col = {
-                active_border = "rgb(${stripHash c.green})",
-                inactive_border = "rgb(${stripHash c.surface1})",
+                active_border = "${activeBorder}",
+                inactive_border = "${inactiveBorder}",
               },
               layout = "dwindle",
             },
 
             decoration = {
-              rounding = 8,
+              rounding = ${toString s.window.rounding},
+              rounding_power = ${toString s.window.roundingPower},
+              shadow = {
+                enabled = ${luaBool s.shadow.enabled},
+                range = ${toString s.shadow.range},
+                render_power = ${toString s.shadow.renderPower},
+                color = "${s.shadow.color}",
+                color_inactive = "${s.shadow.colorInactive}",
+                offset = { ${toString (builtins.elemAt s.shadow.offset 0)}, ${toString (builtins.elemAt s.shadow.offset 1)} },
+              },
               blur = {
-                enabled = true,
-                size = 5,
-                passes = 2,
+                enabled = ${luaBool s.blur.enabled},
+                size = ${toString s.blur.size},
+                passes = ${toString s.blur.passes},
+                ignore_opacity = ${luaBool s.blur.ignoreOpacity},
+                new_optimizations = ${luaBool s.blur.newOptimizations},
+                vibrancy = ${toString s.blur.vibrancy},
+                noise = ${toString s.blur.noise},
               },
             },
 
@@ -161,6 +180,15 @@ in
             match = { class = "^(com\\.mitchellh\\.ghostty)$" },
             workspace = "2",
           })
+
+          ${lib.optionalString s.bar.blur ''
+            hl.layer_rule({
+              name = "waybar-blur",
+              match = { namespace = "^(waybar)$" },
+              blur = true,
+              ignore_alpha = 0.2,
+            })
+          ''}
 
           local mod = "ALT"
 
