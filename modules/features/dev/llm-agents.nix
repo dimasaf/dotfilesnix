@@ -18,6 +18,7 @@
       home.file = {
         ".gemini/config/AGENTS.md".source = ./_files/AGENTS.md;
         ".omp/agent/AGENTS.md".source = ./_files/AGENTS.md;
+        ".omp/agent/extensions/coord.ts".source = ompFiles + "/extensions/coord.ts";
         ".omp/agent/extensions/rtk.ts".source = ompFiles + "/extensions/rtk.ts";
         ".omp/agent/skills" = {
           source = ompFiles + "/skills";
