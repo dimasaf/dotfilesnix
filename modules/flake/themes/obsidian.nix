@@ -63,9 +63,9 @@ _: {
       };
 
       bar = {
-        background = "rgba(20, 25, 29, 0.66)";
-        border = "rgba(12, 16, 19, 0.7)";
-        radius = 10;
+        background = "rgba(20, 25, 29, 0.7)";
+        border = "rgba(12, 16, 19, 1)";
+        radius = 100;
         blur = true;
       };
     };
