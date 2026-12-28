@@ -15,18 +15,10 @@
         skills
       ];
 
-      # OMP writes local preferences to config.yml, so keep the Nix overlay separate.
-      home.sessionVariables.PI_CONFIG_FILES = "${config.home.homeDirectory}/.omp/agent/home-manager.yml";
-
       home.file = {
         ".gemini/config/AGENTS.md".source = ./_files/AGENTS.md;
         ".omp/agent/AGENTS.md".source = ./_files/AGENTS.md;
-        ".omp/agent/home-manager.yml".source = ompFiles + "/config.yml";
-        ".omp/agent/mcp.json".source = ompFiles + "/mcp.json";
-        ".omp/agent/extensions" = {
-          source = ompFiles + "/extensions";
-          recursive = true;
-        };
+        ".omp/agent/extensions/rtk.ts".source = ompFiles + "/extensions/rtk.ts";
         ".omp/agent/skills" = {
           source = ompFiles + "/skills";
           recursive = true;
