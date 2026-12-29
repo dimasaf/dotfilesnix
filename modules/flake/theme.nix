@@ -1,36 +1,183 @@
-{ lib, ... }:
-{
-  options.theme.colors = lib.mkOption {
-    type = lib.types.attrsOf lib.types.str;
-    default = {
-      crust = "#171c1f";
-      mantle = "#1c2225";
-      base = "#232a2e";
-      surface0 = "#2d353b";
-      surface1 = "#374145";
-      surface2 = "#475258";
-      overlay0 = "#56635f";
-      overlay1 = "#6e7a74";
-      subtext0 = "#9da9a0";
-      text = "#f8f9e8";
-      red = "#f57f82";
-      orange = "#f7a182";
-      yellow = "#f5d098";
-      green = "#b2ca8f";
-      aqua = "#93c9a1";
-      skye = "#97c9c3";
-      blue = "#9bb5cf";
-      purple = "#d2a8e6";
-      pink = "#f3a8c8";
+{ config, lib, ... }:
+let
+  inherit (lib) mkOption types;
+
+  presetType = types.submodule {
+    options = {
+      colors = mkOption {
+        type = types.attrsOf types.str;
+        description = "Palette color tokens.";
+      };
+
+      style = {
+        terminal = {
+          opacity = mkOption {
+            type = types.float;
+            default = 0.95;
+          };
+          paddingX = mkOption {
+            type = types.int;
+            default = 10;
+          };
+          paddingY = mkOption {
+            type = types.int;
+            default = 8;
+          };
+          cursor = mkOption {
+            type = types.str;
+            default = "green";
+            description = "Color token name in colors used for the terminal cursor.";
+          };
+        };
+
+        window = {
+          gapsIn = mkOption {
+            type = types.int;
+            default = 6;
+          };
+          gapsOut = mkOption {
+            type = types.int;
+            default = 12;
+          };
+          borderSize = mkOption {
+            type = types.int;
+            default = 2;
+          };
+          activeBorder = mkOption {
+            type = types.nullOr types.str;
+            default = null;
+          };
+          inactiveBorder = mkOption {
+            type = types.nullOr types.str;
+            default = null;
+          };
+          rounding = mkOption {
+            type = types.int;
+            default = 8;
+          };
+          roundingPower = mkOption {
+            type = types.float;
+            default = 2.0;
+          };
+        };
+
+        blur = {
+          enabled = mkOption {
+            type = types.bool;
+            default = true;
+          };
+          size = mkOption {
+            type = types.int;
+            default = 5;
+          };
+          passes = mkOption {
+            type = types.int;
+            default = 2;
+          };
+          ignoreOpacity = mkOption {
+            type = types.bool;
+            default = false;
+          };
+          newOptimizations = mkOption {
+            type = types.bool;
+            default = true;
+          };
+          vibrancy = mkOption {
+            type = types.float;
+            default = 0.0;
+          };
+          noise = mkOption {
+            type = types.float;
+            default = 0.0;
+          };
+        };
+
+        shadow = {
+          enabled = mkOption {
+            type = types.bool;
+            default = true;
+          };
+          range = mkOption {
+            type = types.int;
+            default = 4;
+          };
+          renderPower = mkOption {
+            type = types.int;
+            default = 3;
+          };
+          color = mkOption {
+            type = types.str;
+            default = "rgba(1a1a1aee)";
+          };
+          colorInactive = mkOption {
+            type = types.str;
+            default = "rgba(1a1a1aee)";
+          };
+          offset = mkOption {
+            type = types.listOf types.int;
+            default = [
+              0
+              0
+            ];
+          };
+        };
+
+        bar = {
+          background = mkOption {
+            type = types.str;
+            default = "rgba(35, 42, 46, 0.72)";
+          };
+          border = mkOption {
+            type = types.str;
+            default = "rgba(71, 82, 88, 0.45)";
+          };
+          radius = mkOption {
+            type = types.int;
+            default = 8;
+          };
+          blur = mkOption {
+            type = types.bool;
+            default = false;
+          };
+        };
+      };
     };
-    description = "Shared Evergarden palette tokens.";
   };
 
-  options.theme.fonts = lib.mkOption {
-    type = lib.types.attrsOf lib.types.str;
-    default = {
-      mono = "JetBrainsMono Nerd Font";
+  activePreset = config.theme.presets.${config.theme.active};
+in
+{
+  options.theme = {
+    active = mkOption {
+      type = types.str;
+      default = "obsidian";
+      description = "Active theme preset name from theme.presets.";
     };
-    description = "Shared font family tokens.";
+
+    presets = mkOption {
+      type = types.attrsOf presetType;
+      default = { };
+      description = "Registered theme presets (each defined under modules/flake/themes/).";
+    };
+
+    colors = mkOption {
+      type = types.attrsOf types.str;
+      default = activePreset.colors;
+      description = "Active palette tokens resolved from theme.active.";
+    };
+
+    style = mkOption {
+      type = types.attrs;
+      default = activePreset.style;
+      description = "Active visual style tokens resolved from theme.active.";
+    };
+
+    fonts = mkOption {
+      type = types.attrsOf types.str;
+      default = {
+        mono = "JetBrainsMono Nerd Font";
+      };
+      description = "Shared font family tokens.";
+    };
   };
 }

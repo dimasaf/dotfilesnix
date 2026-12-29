@@ -1,6 +1,7 @@
 { config, ... }:
 let
   c = config.theme.colors;
+  s = config.theme.style;
   f = config.theme.fonts;
 in
 {
@@ -8,6 +9,11 @@ in
     { lib, pkgs, ... }:
     let
       stripHash = lib.removePrefix "#";
+      luaBool = b: if b then "true" else "false";
+      activeBorder =
+        if s.window.activeBorder != null then s.window.activeBorder else "rgb(${stripHash c.green})";
+      inactiveBorder =
+        if s.window.inactiveBorder != null then s.window.inactiveBorder else "rgb(${stripHash c.surface1})";
       keybindsHelp = pkgs.writeShellScript "hypr-keybinds-help" ''
         cat <<'EOF' | fuzzel --dmenu --prompt "󰌌 Shortcuts ❯ " --width 58 --lines 18
         Alt + Enter           Open Ghostty terminal
@@ -30,6 +36,7 @@ in
         Alt + Shift + Tab     Move workspace to next monitor
         Super + Shift + S     Screenshot area to clipboard
         Print                 Screenshot full screen to clipboard
+        Super + Shift + G     Toggle gaming mode (disable Alt binds)
         Alt + Shift + E       Exit Hyprland (logout)
         Alt + Shift + /       Show this shortcut list
         EOF
@@ -65,7 +72,7 @@ in
         extraConfig = ''
           hl.monitor({
             output = "",
-            mode = "preferred",
+            mode = "highrr",
             position = "auto",
             scale = 1,
           })
@@ -77,22 +84,35 @@ in
 
           hl.config({
             general = {
-              gaps_in = 6,
-              gaps_out = 12,
-              border_size = 2,
+              gaps_in = ${toString s.window.gapsIn},
+              gaps_out = ${toString s.window.gapsOut},
+              border_size = ${toString s.window.borderSize},
               col = {
-                active_border = "rgb(${stripHash c.green})",
-                inactive_border = "rgb(${stripHash c.surface1})",
+                active_border = "${activeBorder}",
+                inactive_border = "${inactiveBorder}",
               },
               layout = "dwindle",
             },
 
             decoration = {
-              rounding = 8,
+              rounding = ${toString s.window.rounding},
+              rounding_power = ${toString s.window.roundingPower},
+              shadow = {
+                enabled = ${luaBool s.shadow.enabled},
+                range = ${toString s.shadow.range},
+                render_power = ${toString s.shadow.renderPower},
+                color = "${s.shadow.color}",
+                color_inactive = "${s.shadow.colorInactive}",
+                offset = { ${toString (builtins.elemAt s.shadow.offset 0)}, ${toString (builtins.elemAt s.shadow.offset 1)} },
+              },
               blur = {
-                enabled = true,
-                size = 5,
-                passes = 2,
+                enabled = ${luaBool s.blur.enabled},
+                size = ${toString s.blur.size},
+                passes = ${toString s.blur.passes},
+                ignore_opacity = ${luaBool s.blur.ignoreOpacity},
+                new_optimizations = ${luaBool s.blur.newOptimizations},
+                vibrancy = ${toString s.blur.vibrancy},
+                noise = ${toString s.blur.noise},
               },
             },
 
@@ -131,6 +151,11 @@ in
               disable_splash_rendering = true,
               force_default_wallpaper = 0,
               background_color = "rgb(${stripHash c.base})",
+              vrr = 2,
+            },
+
+            render = {
+              direct_scanout = 1,
             },
           })
 
@@ -155,6 +180,15 @@ in
             match = { class = "^(com\\.mitchellh\\.ghostty)$" },
             workspace = "2",
           })
+
+          ${lib.optionalString s.bar.blur ''
+            hl.layer_rule({
+              name = "waybar-blur",
+              match = { namespace = "^(waybar)$" },
+              blur = true,
+              ignore_alpha = 0.2,
+            })
+          ''}
 
           local mod = "ALT"
 
@@ -210,6 +244,15 @@ in
 
           hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
           hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+          -- Gaming submap disables Alt window-manager binds so in-game Alt shortcuts pass through.
+          hl.bind("SUPER + SHIFT + G", hl.dsp.submap("gaming"))
+          hl.define_submap("gaming", function()
+            hl.bind("SUPER + SHIFT + G", hl.dsp.submap("reset"))
+            hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+            hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+            hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+          end)
         '';
       };
     };
