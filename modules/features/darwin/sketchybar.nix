@@ -25,14 +25,10 @@ in
               label.color=${hex c.crust}
             )
           else
-            if [ "$sid" -le 3 ]; then
-              DRAW=on
-            else
-              case "$NON_EMPTY" in
-                *" $sid "*) DRAW=on ;;
-                *) DRAW=off ;;
-              esac
-            fi
+            case "$NON_EMPTY" in
+              *" $sid "*) DRAW=on ;;
+              *) DRAW=off ;;
+            esac
 
             ARGS+=(
               --set "space.$sid"
@@ -138,14 +134,10 @@ in
               BG_COLOR=${hex c.green}
               LBL_COLOR=${hex c.crust}
             else
-              if [ "$sid" -le 3 ]; then
-                DRAW=on
-              else
-                case "$NON_EMPTY" in
-                  *" $sid "*) DRAW=on ;;
-                  *) DRAW=off ;;
-                esac
-              fi
+              case "$NON_EMPTY" in
+                *" $sid "*) DRAW=on ;;
+                *) DRAW=off ;;
+              esac
               BG_DRAW=off
               BG_COLOR=${hex c.surface0}
               LBL_COLOR=${hex c.subtext0}

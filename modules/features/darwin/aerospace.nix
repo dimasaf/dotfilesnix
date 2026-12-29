@@ -113,17 +113,6 @@ _: {
               "mode main"
             ];
           };
-
-          on-window-detected = [
-            {
-              "if".app-id = "company.thebrowser.dia";
-              run = "move-node-to-workspace 1";
-            }
-            {
-              "if".app-id = "com.mitchellh.ghostty";
-              run = "move-node-to-workspace 2";
-            }
-          ];
         };
       };
     };

@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.dev =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     let
       llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
       ompFiles = ./_files/omp/agent;
