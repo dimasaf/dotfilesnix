@@ -140,6 +140,19 @@ let
             default = false;
           };
         };
+
+        editor = {
+          accent = mkOption {
+            type = types.str;
+            default = "green";
+            description = "Color token name in colors used for editor accents.";
+          };
+          string = mkOption {
+            type = types.nullOr types.str;
+            default = null;
+            description = "Optional color token name in colors used for string literals.";
+          };
+        };
       };
     };
   };

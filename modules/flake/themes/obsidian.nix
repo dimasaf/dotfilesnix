@@ -68,6 +68,10 @@ _: {
         radius = 100;
         blur = true;
       };
+
+      editor = {
+        string = "orange";
+      };
     };
   };
 }

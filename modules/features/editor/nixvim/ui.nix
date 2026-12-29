@@ -1,4 +1,17 @@
-{ inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
+let
+  c = config.theme.colors;
+  e = config.theme.style.editor;
+  stringColor = if e.string != null then c.${e.string} or e.string else null;
+  colorOverridesLua = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (name: value: ''${name} = "${value}",'') c
+  );
+in
 {
   flake.modules.homeManager.nixvim =
     { pkgs, ... }:
@@ -24,7 +37,7 @@
           require("evergarden").setup({
             theme = {
               variant = "fall",
-              accent = "green",
+              accent = "${e.accent}",
             },
             editor = {
               transparent_background = true,
@@ -32,6 +45,14 @@
               float = { color = "none", solid_border = false },
               completion = { color = "surface0" },
             },
+            color_overrides = {
+          ${colorOverridesLua}
+            },
+            ${lib.optionalString (stringColor != null) ''
+              overrides = {
+                ["@string"] = { fg = "${stringColor}" },
+              },
+            ''}
           })
           vim.cmd.colorscheme("evergarden")
           for _, group in ipairs({
