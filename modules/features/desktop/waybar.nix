@@ -6,8 +6,14 @@ let
 in
 {
   flake.modules.homeManager.waybar =
-    { pkgs, ... }:
+    {
+      lib,
+      pkgs,
+      osConfig ? { },
+      ...
+    }:
     let
+      gamingEnabled = osConfig.programs.gamemode.enable or false;
       powerMenu = pkgs.writeShellScript "waybar-power-menu" ''
         choice=$(printf "󰍃  Logout\n󰜉  Reboot\n󰐥  Poweroff\n" | fuzzel --dmenu --prompt "󰐥 Power ❯ " --width 24 --lines 3)
         case "$choice" in
@@ -33,7 +39,9 @@ in
 
           modules-left = [
             "hyprland/workspaces"
-            "hyprland/submap"
+          ]
+          ++ lib.optional gamingEnabled "hyprland/submap"
+          ++ [
             "hyprland/window"
           ];
           modules-center = [ "clock" ];
@@ -54,11 +62,6 @@ in
               2
               3
             ];
-          };
-
-          "hyprland/submap" = {
-            format = "󰊗 {}";
-            tooltip = false;
           };
 
           "hyprland/window" = {
@@ -101,6 +104,12 @@ in
             format = "󰐥";
             tooltip-format = "Power menu";
             on-click = "${powerMenu}";
+          };
+        }
+        // lib.optionalAttrs gamingEnabled {
+          "hyprland/submap" = {
+            format = "󰊗 {}";
+            tooltip = false;
           };
         };
 
@@ -157,14 +166,16 @@ in
             color: ${c.aqua};
           }
 
-          #submap {
-            padding: 0 8px;
-            margin: 3px 0;
-            border-radius: 6px;
-            background-color: ${c.yellow};
-            color: ${c.crust};
-            font-weight: 700;
-          }
+          ${lib.optionalString gamingEnabled ''
+            #submap {
+              padding: 0 8px;
+              margin: 3px 0;
+              border-radius: 6px;
+              background-color: ${c.yellow};
+              color: ${c.crust};
+              font-weight: 700;
+            }
+          ''}
 
           #clock {
             padding: 0 10px;

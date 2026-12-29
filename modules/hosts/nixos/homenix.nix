@@ -11,7 +11,6 @@ in
       config.flake.modules.nixos.base
       config.flake.modules.nixos.server
       config.flake.modules.nixos.desktop
-      config.flake.modules.nixos.gaming
       (
         { pkgs, ... }:
         {
@@ -69,7 +68,6 @@ in
             extraGroups = [
               "wheel"
               "networkmanager"
-              "gamemode"
             ];
             openssh.authorizedKeys.keys = [
               "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG5si0+lOh8Fu5dISLstxfmEF8CMjORe6D//JWI2r/j8 mac-air"
@@ -86,6 +84,14 @@ in
               };
               imports = [ config.flake.modules.homeManager.desktop ];
             };
+          };
+
+          specialisation.gaming.configuration = {
+            system.nixos.tags = [ "gaming" ];
+
+            imports = [ config.flake.modules.nixos.gaming ];
+
+            users.users.${username}.extraGroups = [ "gamemode" ];
           };
 
           system.stateVersion = "26.05";
