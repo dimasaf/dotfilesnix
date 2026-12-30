@@ -10,6 +10,7 @@ in
       inputs.home-manager.nixosModules.home-manager
       config.flake.modules.nixos.base
       config.flake.modules.nixos.server
+      config.flake.modules.nixos.docker
       config.flake.modules.nixos.desktop
       (
         { pkgs, ... }:
