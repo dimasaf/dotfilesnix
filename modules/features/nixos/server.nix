@@ -20,7 +20,11 @@ _: {
 
     networking.firewall = {
       enable = true;
-      interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+      interfaces.tailscale0.allowedTCPPorts = [
+        22
+        3001
+        8090
+      ];
     };
 
     systemd.targets = {

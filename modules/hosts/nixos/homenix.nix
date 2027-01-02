@@ -11,6 +11,9 @@ in
       config.flake.modules.nixos.base
       config.flake.modules.nixos.server
       config.flake.modules.nixos.docker
+      config.flake.modules.nixos.backup
+      config.flake.modules.nixos.caddy
+      config.flake.modules.nixos.cloudflared
       config.flake.modules.nixos.desktop
       (
         { pkgs, ... }:
